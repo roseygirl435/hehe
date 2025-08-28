@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            /* Updated background color to #F564A9 */
+            background: #D3B5E5; /* background color here */
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .page {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+            max-width: 800px;
+            width: 90%;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Page 1 - Birthday */
+        .birthday-page h1 {
+            font-size: 4rem;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: bounce 2s infinite;
+            color: #613659;
+        }
+
+        .birthday-page .emoji {
+            font-size: 6rem;
+            margin: 2rem 0;
+        }
+
+        .surprise-btn {
+            background: linear-gradient(45deg, #FF0066, #3E0703);
+            border: none;
+            padding: 1.5rem 3rem;
+            font-size: 1.5rem;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .surprise-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.4);
+        }
+
+        /* Page 2 - Rickroll */
+        .rickroll-page {
+            background: #FFD4DB; /* background color here */
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .rickroll-page h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #FFECCC;
+        }
+
+        .rick-video {
+            width: 100%;
+            max-width: 560px;
+            height: 280px;
+            border-radius: 15px;
+            margin: 1.5rem 0;
+        }
+
+        .rickroll-text {
+            font-size: 1.3rem;
+            color: #5E376D;
+            margin: 1.5rem 0;
+            font-weight: bold;
+        }
+
+        .continue-btn {
+            background: #C26DBC;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            color: #722323;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .continue-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Page 3 - 100 Ways */
+        .ways-page {
+            text-align: left;
+            max-width: 1000px;
+            color: #090040;
+        }
+
+        .ways-page h1 {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            color: #BA487F;
+        }
+
+        .category {
+            background: #FFECCC; /* background color here */
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid #FF9587;
+        }
+
+        .category h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #722323;
+        }
+
+        .category ol {
+            padding-left: 1.5rem;
+        }
+
+        .category li {
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+            line-height: 1.5;
+            color: #090040;
+        }
+
+        .birthday-page p {
+            color: #FF9587;
+        }
+
+        .rickroll-page p {
+            color: #FFECCC !important;
+        }
+
+        /* Added styling for help message */
+        .help-message {
+            text-align: center;
+            font-size: 1.3rem;
+            color: #090040;
+            margin: 2rem 0 1rem 0;
+            font-weight: bold;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-30px);
+            }
+            60% {
+                transform: translateY(-15px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .birthday-page h1 {
+                font-size: 2.5rem;
+            }
+            .rickroll-page h1 {
+                font-size: 1.8rem;
+            }
+            .ways-page h1 {
+                font-size: 2rem;
+            }
+            .rick-video {
+                height: 200px;
+            }
+            .rickroll-page {
+                padding: 1.5rem;
+                max-height: 95vh;
+            }
+            .rickroll-text {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .rick-video {
+                height: 180px;
+            }
+            .rickroll-page h1 {
+                font-size: 1.5rem;
+            }
+            .birthday-page h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Page 1: Birthday -->
+    <div class="page birthday-page active" id="page1">
+        <h1>🎉 Happy Birthday SHANSHI! 🎉</h1>
+        <div class="emoji">🎂🎈🎁</div>
+        <p style="font-size: 1.5rem; margin-bottom: 3rem; color: #5E376D;"> Here is a surprise for you!</p>
+        <button class="surprise-btn" onclick="showPage2()">Click for Surprise!</button>
+    </div>
+
+    <!-- Page 2: Rickroll -->
+    <div class="page rickroll-page" id="page2">
+        <h1 style=" color: #5E376D">🎵 You've Been Rickrolled! 🎵</h1>
+        <!-- Replaced iframe with local video file that autoplays and loops -->
+        <video class="rick-video" 
+               src="rick.mp4" 
+               autoplay 
+               loop 
+               muted
+               controls>
+            Your browser does not support the video tag.
+        </video>
+        <div class="rickroll-text">
+            🎤 Never gonna give you up, never gonna let you down! 🎤
+        </div>
+        <p style="color: #5E376D !important; font-size: 1.2rem;">But wait... there's more!</p>
+        <button class="continue-btn" onclick="showPage3()">Here's your Gift!!!</button>
+    </div>
+
+    <!-- Page 3: 100 Ways -->
+    <div class="page ways-page" id="page3">
+        <h1>🎭 100 Ways to Rickroll Someone 🎭</h1>
+        
+        <div class="category">
+            <h2>🎶 Classic & Digital Rickrolls</h2>
+            <ol>
+                <li>Send them a YouTube link disguised as something else</li>
+                <li>Use a link shortener (bit.ly, tinyurl) with a misleading title</li>
+                <li>QR code that opens the Rick Astley video</li>
+                <li>Hide the video in a PowerPoint presentation</li>
+                <li>Hyperlink text in a Word doc ("Click for details")</li>
+                <li>A fake Google Docs/Sheets link</li>
+                <li>Embed in a PDF as a clickable link</li>
+                <li>Send a GIF that actually redirects to the video</li>
+                <li>Change a calendar invite link to the Rickroll</li>
+                <li>Hide it behind a Zoom/Teams background</li>
+            </ol>
+        </div>
+
+        <div class="category">
+            <h2>📱 Phone & Chat Rickrolls</h2>
+            <ol>
+                <li>Set it as their ringtone</li>
+                <li>Text them a "serious" link that's actually Rick</li>
+                <li>Make it their alarm sound</li>
+                <li>AirDrop the video to random people nearby</li>
+                <li>Rename your Wi-Fi SSID as "Never Gonna Give You Up"</li>
+                <li>Send an audio message but it's you singing Rick Astley</li>
+                <li>Voice assistant command ("Alexa, play Never Gonna Give You Up")</li>
+                <li>Share it as a meme disguised as breaking news</li>
+                <li>Send them a Spotify playlist that only has one song</li>
+                <li>Make a fake QR menu in a restaurant linking to the video</li>
+            </ol>
+        </div>
+
+        <div class="category">
+            <h2>🎭 In Real Life Rickrolls</h2>
+            <ol>
+                <li>Karaoke night: sneakily put it on</li>
+                <li>Perform it on a stage when they expect another song</li>
+                <li>Flash mob Rickroll</li>
+                <li>Put it on a jukebox</li>
+                <li>Slip the lyrics into a speech</li>
+                <li>T-shirt with a QR code that Rickrolls</li>
+                <li>Write the lyrics on a whiteboard slowly</li>
+                <li>Play it on a Bluetooth speaker near them</li>
+                <li>Gift wrap a USB labeled "important files" that contains only the song</li>
+                <li>Bake a cake with the lyrics written in icing</li>
+            </ol>
+        </div>
+
+        <div class="category">
+            <h2>🖥️ Work/School Rickrolls</h2>
+            <ol>
+                <li>Replace desktop wallpaper with Rick</li>
+                <li>Swap their screensaver</li>
+                <li>Change the default printer page to print lyrics</li>
+                <li>Hide the video in a shared drive</li>
+                <li>Email with subject: "Exam Answers" → Rickroll</li>
+                <li>Put it in an Excel cell with hyperlink</li>
+                <li>Fake coding error that opens the video</li>
+                <li>Submit an assignment with the link hidden in text</li>
+                <li>Name a folder "Do Not Open" → only song inside</li>
+                <li>Send a Slack/Teams bot that auto-Rickrolls</li>
+            </ol>
+        </div>
+
+        <div class="category">
+            <h2>🎨 Creative Rickrolls</h2>
+            <ol>
+                <li>Morse code that translates to lyrics</li>
+                <li>Crossword puzzle answers spell "Never Gonna Give You Up"</li>
+                <li>Hidden in a Word Search</li>
+                <li>QR code tattoo (temporary)</li>
+                <li>Hidden in a piece of art (lyrics in the background)</li>
+                <li>Embroider "Never Gonna Give You Up" on clothes</li>
+                <li>Hide it in a Minecraft map</li>
+                <li>Build it in LEGO pixel art</li>
+                <li>Play it with musical instruments unexpectedly</li>
+                <li>Hide it in a magic trick reveal</li>
+            </ol>
+        </div>
+
+        <div class="category">
+            <h2>💻 Geeky Rickrolls</h2>
+            <ol>
+                <li>HTML website redirect to Rick</li>
+                <li>Fake 404 error → plays the song</li>
+                <li>Wi-Fi captive portal Rickroll</li>
+                <li>Code Easter egg</li>
+                <li>Hide lyrics in source code comments</li>
+                <li>Fake GitHub repo "important project" → Rickroll</li>
+                <li>Discord bot auto-replies with Rickroll</li>
+                <li>Change their keyboard hotkeys to type lyrics</li>
+                <li>AI voice clone sings the song</li>
+                <li>Replace startup sound with Rick Astley</li>
+            </ol>
+        </div>
+
+        <div class="category">
+            <h2>📰 Social Media Rickrolls</h2>
+            <ol>
+                <li>Fake news headline with link</li>
+                <li>"Exclusive trailer" post → Rickroll</li>
+                <li>Hidden link in Instagram bio</li>
+                <li>Make a fake giveaway but link to Rick</li>
+                <li>TikTok with misleading caption</li>
+                <li>Reddit post with disguised URL</li>
+                <li>Snapchat sticker link</li>
+                <li>Send it as an Instagram reel</li>
+                <li>Hide in a Spotify collaborative playlist</li>
+                <li>Meme template with QR Rickroll</li>
+            </ol>
+        </div>
+
+        <div class="category">
+            <h2>🕹️ Gaming Rickrolls</h2>
+            <ol>
+                <li>Custom map Easter egg</li>
+                <li>Minecraft note block Rickroll</li>
+                <li>Roblox game with the song playing</li>
+                <li>Fortnite emote bait</li>
+                <li>Among Us chat lyrics</li>
+                <li>Replace a sound mod with the song</li>
+                <li>Hidden achievement Rickroll</li>
+                <li>Fake loot box prize → Rick</li>
+                <li>Custom skin with lyrics</li>
+                <li>Game mod opening with Rickroll</li>
+            </ol>
+        </div>
+
+        <div class="category">
+            <h2>🎉 Event Rickrolls</h2>
+            <ol>
+                <li>Surprise birthday card that plays Rick</li>
+                <li>Wedding DJ sneaks it in</li>
+                <li>Graduation speech Rickroll</li>
+                <li>Proposal with lyrics hidden in</li>
+                <li>Halloween costume Rick Astley</li>
+                <li>Christmas present plays the song</li>
+                <li>Valentine's card QR code</li>
+                <li>April Fool's Rickroll tradition</li>
+                <li>Easter egg hunt prize → Rickroll</li>
+                <li>Fireworks synced to the song</li>
+            </ol>
+        </div>
+
+        <div class="category">
+            <h2>😈 Evil Genius Rickrolls</h2>
+            <ol>
+                <li>Smart TV autoplay Rick</li>
+                <li>Change Spotify device to theirs and blast it</li>
+                <li>Bluetooth speaker hijack</li>
+                <li>Print a giant poster with lyrics</li>
+                <li>Hide lyrics in a quiz/test</li>
+                <li>Fake urgent password reset email → Rickroll</li>
+                <li>Change GPS voice to sing lyrics</li>
+                <li>Hack a slideshow presentation</li>
+                <li>Deepfake video of someone saying it</li>
+                <li>Tattoo lyrics on yourself and dramatically reveal</li>
+            </ol>
+        </div>
+
+        <!-- Added help message before start over button -->
+        <div class="help-message" style="color: #E56997;">
+            Hope this helps you! 😊
+        </div>
+        <div style="text-align: center; margin-top: 1rem;">
+            <button class="continue-btn" onclick="showPage1()">Start Over</button>
+        </div>
+    </div>
+
+    <script>
+        function showPage2() {
+            document.getElementById('page1').classList.remove('active');
+            document.getElementById('page2').classList.add('active');
+        }
+
+        function showPage3() {
+            document.getElementById('page2').classList.remove('active');
+            document.getElementById('page3').classList.add('active');
+        }
+
+        function showPage1() {
+            document.getElementById('page3').classList.remove('active');
+            document.getElementById('page1').classList.add('active');
+        }
+    </script>
+</body>
+</html>
